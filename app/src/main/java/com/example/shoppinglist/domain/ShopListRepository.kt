@@ -4,13 +4,13 @@ import androidx.lifecycle.LiveData
 
 interface ShopListRepository {
 
-    fun addShopItem(item: ShopItem)
+    suspend fun addShopItem(item: ShopItem)
 
-    fun removeShopItem(item: ShopItem)
+    suspend fun removeShopItem(item: ShopItem)
 
-    fun editShopItem(item: ShopItem)
+    suspend fun editShopItem(item: ShopItem)
+
+    suspend fun getShopItemById(id: Int): ShopItem
 
     fun getShopList(): LiveData<List<ShopItem>>
-
-    fun getShopItemById(id: Int): ShopItem
 }
